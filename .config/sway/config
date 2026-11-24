@@ -179,7 +179,4 @@ for_window [app_id="app.zen_browser.zen" title="Picture-in-Picture"] floating en
 for_window [class=".*"] inhibit_idle fullscreen
 for_window [app_id=".*"] inhibit_idle fullscreen
 
-# Metrolist : scratchpad
-for_window [class="java-lang-Thread" title="Metrolist"] move scratchpad
-bindsym $mod+m [class="java-lang-Thread" title="Metrolist"] scratchpad show
 include /etc/sway/config.d/*
