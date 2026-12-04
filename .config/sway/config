@@ -5,7 +5,7 @@ set $down Down
 set $up Up
 set $right Right
 
-set $term alacritty
+set $term foot
 set $menu fuzzel
 set $file nautilus
 

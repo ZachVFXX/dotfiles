@@ -12,3 +12,8 @@ export PATH="$HOME/.zvm/bin:$ZVM_INSTALL:$PATH"
 dotfile() {
   /usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME "$@"
 }
+
+update() {
+	sudo xbps-install -Su
+	flatpak update
+}
