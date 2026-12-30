@@ -6,3 +6,6 @@ italic = {"Italic"}
 
 [terminal]
 osc52 = "OnlyCopy"
+
+[selection]
+save_to_clipboard = true

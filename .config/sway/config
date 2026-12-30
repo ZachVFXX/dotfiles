@@ -7,7 +7,7 @@ set $down Down
 set $up Up
 set $right Right
 
-set $term alacritty
+set $term footclient
 set $menu fuzzel
 set $file nautilus
 
@@ -29,6 +29,8 @@ exec mako
 
 # Reload Mako config when reloaded
 exec_always makoctl reload
+
+exec foot --server
 
 exec swayidle -w \
     timeout 300 'swaylock -f' \
