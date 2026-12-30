@@ -1,0 +1,8 @@
+[font]
+size = 16
+normal = { family="Iosevka Nerd Font", "Regular"}
+bold = {"Bold"}
+italic = {"Italic"}
+
+[terminal]
+osc52 = "OnlyCopy"

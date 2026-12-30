@@ -1,3 +1,5 @@
+xwayland disable
+
 set $mod Mod4
 
 set $left Left
@@ -5,7 +7,7 @@ set $down Down
 set $up Up
 set $right Right
 
-set $term foot
+set $term alacritty
 set $menu fuzzel
 set $file nautilus
 
@@ -35,7 +37,7 @@ exec swayidle -w \
 
 # This will lock your screen after 300 seconds of inactivity, then turn off
 # your displays after another 300 seconds, and turn your screens back on when
-# resumed. It will also lock your screen before your computer goes to sl
+# resumed. It will also lock your screen before your computer goes to sleep
 
 input type:touchpad {
 	dwt enabled
@@ -55,6 +57,8 @@ bindsym $mod+Return exec $term
 bindsym $mod+q kill
 
 bindsym $mod+e exec $file
+
+bindsym $mod+y exec mpv --hwdec=auto-safe --ytdl-format='bv*[height<=1080]+ba/b' "$(wl-paste)"
 
 # Start fuzzel
 bindsym $mod+d exec $menu

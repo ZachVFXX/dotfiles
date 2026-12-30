@@ -5,15 +5,13 @@ alias ls='ls -o -A -g -h --color=auto -p -q'
 PS1='[\u@\h \W]\$ '
 
 export PATH="$HOME/.local/bin:$PATH"
-. "$HOME/.cargo/env"
 export ZVM_INSTALL="$HOME/.zvm/self"
 export PATH="$HOME/.zvm/bin:$ZVM_INSTALL:$PATH"
+export EDITOR=micro
 
 dotfile() {
   /usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME "$@"
 }
 
-update() {
-	sudo xbps-install -Su
-	flatpak update
-}
+# opencode
+export PATH=/home/zach/.opencode/bin:$PATH
