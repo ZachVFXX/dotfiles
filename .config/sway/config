@@ -7,9 +7,9 @@ set $down Down
 set $up Up
 set $right Right
 
-set $term footclient
+set $term foot
 set $menu fuzzel
-set $file nautilus
+set $file foot nnn -eH
 
 exec dbus-update-activation-environment --all
 exec gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
@@ -29,8 +29,6 @@ exec mako
 
 # Reload Mako config when reloaded
 exec_always makoctl reload
-
-exec foot --server
 
 exec swayidle -w \
     timeout 300 'swaylock -f' \
@@ -161,7 +159,7 @@ bindsym --locked XF86AudioStop exec playerctl stop
 bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
 bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
 
-bindsym $mod+p exec grimshot copy anything
+bindsym $mod+p exec ~/.config/sway/bin/shot
 
 bar {
     position top
@@ -184,6 +182,3 @@ bar {
 for_window [app_id="app.zen_browser.zen" title="Picture-in-Picture"] floating enable, sticky enable, resize set width 600 px height 400 px, move position 1300 px 20 px
 for_window [class=".*"] inhibit_idle fullscreen
 for_window [app_id=".*"] inhibit_idle fullscreen
-for_window [app_id="org.gnome.Nautilus"] floating enable
-
-include /etc/sway/config.d/*

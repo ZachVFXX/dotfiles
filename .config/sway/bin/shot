@@ -1,0 +1,12 @@
+#!/bin/sh
+# list the position and size of every visible window
+windows() {
+    swaymsg -t get_tree -r | awk -F'"' '
+        $2 == "rect" { r = 1; next }
+        r && /}/ { r = 0 }
+        r { v = $3; gsub(/[^0-9-]/, "", v); a[$2] = v }
+        $2 == "visible" && /true/ { print a["x"] "," a["y"] " " a["width"] "x" a["height"] }'
+}
+
+g=$(windows | slurp -o) || exit 0
+grim -g "$g" - | wl-copy && notify-send "Screenshot copied"
